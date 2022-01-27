@@ -9,7 +9,7 @@ That was a lot of word salad, put it simply:
 
 By default, the Lib already provides a TrackingHandler to all Trackables known as the DefaultTrackingHandler. Its unlikely you'll ever need to touch this but if you need to do so, you can provide your own implementation by modifying Trackable.handler.
 
-###Trackable implementation
+### Trackable implementation
 Say we want to create a Ticket object that gets stored to a database of tickets. Here's how we'd do that.
 ```java
 public class Ticket extends Trackable<Ticket> {
