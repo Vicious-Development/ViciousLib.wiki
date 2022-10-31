@@ -92,6 +92,7 @@ Now, lets add another augmentation so that @Add is only usable in classes implem
 ```java
 @ModifiedWith(Modifier.PUBLIC)
 @NotModifiedWith(Modifier.STATIC)
+@RequireInitialized
 //Prohibits use outside of classes not implementing the interface.
 @AllowedIn(Mappable.class)
 
