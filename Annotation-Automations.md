@@ -115,3 +115,16 @@ Aunotamation.registerProcessor(new AnnotationProcessor<>(Add.class,Mappable.clas
         });
 ```
 Now, once Aunotamation.processObject(mappable) is called on a mappable, any Fields annotated with @Add will be processed and added to the map!
+
+# Annotation Augmentations
+Aunotamation comes with many built-in annotation augmentations in the form of annotations. These annotations can only be applied to annotation classes themselves, and will be processed when the annotation is processed. They are:
+* @AllowedIn({Class<?>}) - Annotations augmented with this annotation will only be permitted in subclasses of the class provided.
+* @AnnotatedWith({Class<? extends Annotation>}) - Annotations augmented with this one will only be permitted on elements annotated with the provided annotation classes.
+* @Conflicts({Class<? extends Annotation>}) - Basically the reverse of above.
+* @ModifiedWith({int}) - Annotations augmented with this one will only be permitted on elements modified with the provided modifier integers.
+* @NotModifiedWith({int}) - Basically the reverse of above.
+* @Parameters({Class<?>}) - Annotations augmented with this one will only be permitted on elements who accept the parameter classes in order.
+* @RequiredType(Class<?>) - Annotations augmented with this one will only be permitted on elements whose type/return type is of the type provided.
+
+## Extends
+This is a special Annotation Augmentation that takes in other Annotation classes as its value. Functionally, this annotation acts like "extends" but for annotation processors. If an Annotation is processed and it has an @Extends, its extension annotation processor will be ran first before the child annotation is processed. The child annotation will also be augmented with the parent annotation's augmentations.
