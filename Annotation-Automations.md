@@ -47,4 +47,71 @@ Aunotamation.registerProcessor(new AnnotationProcessor<>(Initialize.class,Object
 Going overboard for simple processes is a rabbit hole many of us go down. Before writing a processor to do something very simple, consider whether the time to write it is worth it.
 
 # Creating an Annotation Processor
-## 
+## The Annotation itself
+The first step to creating your annotation processor is to think, obviously. Figure out what your intent is and then write the processor to match your intent should be the order of operations you're going for. Of course what better way to state your intent than with an @interface?
+
+In this example, our intent is to create an annotation that will automatically add an Annotated Element's value to a HashMap in its declaring instance. Lets call it:
+```java
+public interface @Add{
+}
+```
+Now that we have the annotation, we need to insure it persists during runtime.
+```java
+@Retention(RetentionPolicy.RUNTIME)
+public interface @Add{
+}
+```
+Now, lets refer back to our intent, we want to automatically add an Annotated Element's value to a HashMap in its declaring instance, the only class Member capable of storing a value is a Field. So...
+```java
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.FIELD)
+public interface @Add{
+}
+```
+Ok, so at the very least we've now guaranteed that our annotation will be where it needs to be during runtime. But we still aren't done with it. As stated before we need to be able to access the field in an instantiated object and it needs to be initialized. This is where the Aunotamation annotations come into play. 
+```java
+//For accessibility we add:
+@ModifiedWith(Modifier.PUBLIC)
+//and
+@NotModifiedWith(Modifier.STATIC)
+//Ensures the Field is initialized.
+@RequireInitialized
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.FIELD)
+public interface @Add{
+}
+```
+ModifiedWith and NotModified with are examples of "Annotation Augmentations". Any annotation class annotated with @AnnotationAugmentation will be treated as such. There's still more we need to do here before we make the processor. We'll need an interface that can provide the HashMap to add our annotated. Field's value to. To do this simply create an interface like this one:
+```java
+public interface Mappable<K,V>{
+    HashMap<K,V> getMap();
+}
+```
+Now, lets add another augmentation so that @Add is only usable in classes implementing the interface:
+```java
+@ModifiedWith(Modifier.PUBLIC)
+@NotModifiedWith(Modifier.STATIC)
+//Prohibits use outside of classes not implementing the interface.
+@AllowedIn(Mappable.class)
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.FIELD)
+public interface @Add{
+}
+```
+At this point the annotation creation process is complete. All that's left to do is create the processor and register it to the Aunotamation processor map.
+```java
+//The first class is the Annotation class, the second is the class type it is going to be ran on.
+Aunotamation.registerProcessor(new AnnotationProcessor<>(Add.class,Mappable.class) {
+            @Override
+            public void process(Mappable mappable, AnnotatedElement anno) {
+                //A cast also works since we know it will always be a Field being processed. This is just more legible.
+                if(anno instanceof Field f){
+                    //For the sake of this tutorial I will use the field name as a key. There are many different ways we could go about this though.
+                    mappable.getMap().put(f.getName(),f.get(mappable))
+                }
+            }
+        });
+```
+Now, once Aunotamation.processObject(mappable) is called on a mappable, any Fields annotated with @Add will be processed and added to the map!
