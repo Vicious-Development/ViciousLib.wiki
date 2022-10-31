@@ -127,5 +127,5 @@ Aunotamation comes with many built-in annotation augmentations in the form of an
 * @Parameters({Class<?>}) - Annotations augmented with this one will only be permitted on elements who accept the parameter classes in order.
 * @RequiredType(Class<?>) - Annotations augmented with this one will only be permitted on elements whose type/return type is of the type provided.
 
-## Extends
+## @Extends
 This is a special Annotation Augmentation that takes in other Annotation classes as its value. Functionally, this annotation acts like "extends" but for annotation processors. If an Annotation is processed and it has an @Extends, its extension annotation processor will be ran first before the child annotation is processed. The child annotation will also be augmented with the parent annotation's augmentations.
