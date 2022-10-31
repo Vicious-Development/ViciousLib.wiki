@@ -82,7 +82,7 @@ Ok, so at the very least we've now guaranteed that our annotation will be where 
 public interface @Add{
 }
 ```
-ModifiedWith and NotModified with are examples of "Annotation Augmentations". Any annotation class annotated with @AnnotationAugmentation will be treated as such. There's still more we need to do here before we make the processor. We'll need an interface that can provide the HashMap to add our annotated. Field's value to. To do this simply create an interface like this one:
+ModifiedWith and NotModified with are examples of "[Annotation Augmentations](https://github.com/Vicious-MCModding/ViciousLib/wiki/Annotation-Automations#annotation-augmentations)". Any annotation class annotated with @AnnotationAugmentation will be treated as such. There's still more we need to do here before we make the processor. We'll need an interface that can provide the HashMap to add our annotated. Field's value to. To do this simply create an interface like this one:
 ```java
 public interface Mappable<K,V>{
     HashMap<K,V> getMap();
