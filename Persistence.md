@@ -40,6 +40,24 @@ coords = {
    y = 0
 }
 ```
+### Cursed Parsing
+The JSON parser supports only JSONMaps, Strings, Bytes, Shorts, Integers, Longs, Floats, Doubles, and Booleans. Due to this, we are able to allow some very illegal syntax.
+
+The parser will only ignore illegal syntax if the PersistentValue$softAs(Class<?> desiredType) is called. 
+As an example, consider the mistype 'treu'. Any strict parser would consider this as invalid syntax, calling PersistentValue$get() will return a String and calling PersistentValue$as(Boolean.class) will throw a ClassCastException because the parser read it as a String rather than a Boolean. Calling PersistentValue$softAs(Boolean.class) will return true and when the value is saved, it will be saved as "true", the mistype corrected.
+
+What is actually going on here is softAs is reparsing 'treu' with a much more lenient parser. In this case it will return true if a 't' is in the original string. If the user intended to write false, then its really their fault at this point.
+
+This works with all supported values except JSONMaps which must start with { and end with }
+
+Here's some cursed conversions:
+```
+1.0 softAs(Integer) = 1
+1.2032.49340123.43 softAs(Double) = 1.20324934012343
+t softAs(Boolean) = true
+tf softAs(Boolean) = true
+f softAs(Boolean) = false
+```
 
 # @Save
 @Save is the Aunotamation Annotation provided for Persistence. When a persistent attribute is labelled with it, that attribute will be saved to and loaded from JSON files.
