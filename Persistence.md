@@ -41,3 +41,27 @@ coords = {
 }
 ```
 
+# @Save
+@Save is the Aunotamation Annotation provided for Persistence. When a persistent attribute is labelled with it, that attribute will be saved to and loaded from JSON files.
+
+It has two parameters:
+description: Adds a comment when written to file.
+parent: The name of another PersistentAttribute which this attribute should appear under.
+
+Here's an example with two attributes with some of the @Save parameters filled.
+```java
+@Save(description = "Should debug logging be enabled.")
+public PersistentAttribute<Boolean> debug = new PersistentAttribute("Debug",Boolean.class,true);
+
+@Save(description = "Should 404 errors be logged.", parent = "Debug")
+public PersistentAttribute<Boolean> error404 = new PersistentAttribute("Error404",Boolean.class,true);
+```
+When saved the file will look like this:
+```
+#Should debug logging be enabled.
+Debug = true
+    #Should 04 errors be logged.
+    Error404 = true
+```
+This has no effect code wise and is intended to improve readability of user accessible files. This file specifically implies that Error404 will only be active if Error404 and Debug are set to true.
+
