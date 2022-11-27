@@ -54,3 +54,5 @@ class ModMain{
 }
 ```
 In order for VJL to locate a MainEntry class, a mainentry.info file must be present in the jar and must contain one line with the canonical class name of the main class.
+
+To attempt loading ViciousJars (just a .jar with a mainentry.info file in it) simply provide the directory path of where you expect jars will be. A good example being the mods folder in a minecraft folder.
