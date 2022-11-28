@@ -11,7 +11,7 @@ class Config extends JSONFile{
     }
 }
 ```
-You've likely noticed the Aunotamation call. This is essential. To add an attribute all we need now is to declare it as such:
+You've likely noticed the [Aunotamation](https://github.com/Vicious-MCModding/ViciousLib/wiki/Annotation-Automations#aunotamations) call. This is essential. To add an attribute all we need now is to declare it as such:
 ```java
    @Save
    public PersistentAttribute<Boolean> debug = new PersistentAttribute("debug",Boolean.class,true);  
