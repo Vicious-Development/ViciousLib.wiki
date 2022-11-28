@@ -3,7 +3,7 @@ In Vicious Lib any object can be broadcasted as an event by using: ViciousEventB
 When an event is broadcasted in this way, all registered event interceptors will receive it and process it accordingly.
 
 # @GlobalInterceptor
-Events sent to the ViciousEventBroadcaster can be received by objects using the aunotamation @GlobalInterceptor.
+Events sent to the ViciousEventBroadcaster can be received by objects using the [Aunotamation](https://github.com/Vicious-MCModding/ViciousLib/wiki/Annotation-Automations#aunotamations) @GlobalInterceptor.
 ```java
 class MyInterceptor{
       @GlobalInterceptor
