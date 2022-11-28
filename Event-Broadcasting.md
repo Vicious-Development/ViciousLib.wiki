@@ -67,6 +67,12 @@ There is also a reverse annotation @BroadcastTo which can be placed on the Insta
 
 The real value of this is that you can create local interceptors for many different types of events. This lessens the amount of code required to make very simple classes which broadcast multiple types of changes to listeners. 
 
+# Provided Event Classes
+## VEvent
+Simple. Stores whether or not the event has happened or is about to happen. Pre-events can be cancelled although some events may be unaffected by cancellation.
+## VEventReturns
+Extension of VEvent. Interceptor methods which receive this event are able to return objects. [@MainEntry](https://github.com/Vicious-MCModding/ViciousLib/wiki/Event-Broadcasting#mainentry-and-viciousjarloader) is actually an extension of GlobalInterceptor which requires an object be returned.
+
 # MainEntry and ViciousJarLoader
 MainEntry is a special type of GlobalInterceptor which allows VJL to instantiate Main class instances.
 ```java
