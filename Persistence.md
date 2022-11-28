@@ -84,4 +84,4 @@ Debug = true
 This has no effect code wise and is intended to improve readability of user accessible files. This file specifically implies that Error404 will only be active if Error404 and Debug are set to true.
 
 ## SpyableAttribute
-This is a type of persistent attribute that sends a SpyableAttribute.Update event when it changes its value. It is an implementation of an InstanceEventBroadcaster.
+This is a type of persistent attribute that sends a SpyableAttribute.Update event when it changes its value. It is an implementation of an [InstanceEventBroadcaster](https://github.com/Vicious-MCModding/ViciousLib/wiki/Event-Broadcasting#instanceeventbroadcaster).
