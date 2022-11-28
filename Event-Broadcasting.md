@@ -2,7 +2,7 @@
 In Vicious Lib any object can be broadcasted as an event by using: ViciousEventBroadcaster.send(object)
 When an event is broadcasted in this way, all registered event interceptors will receive it and process it accordingly.
 
-# Interception
+# @GlobalInterceptor
 Events sent to the ViciousEventBroadcaster can be received by objects using the annotation @GlobalInterceptor.
 ```java
 class MyInterceptor{
@@ -15,6 +15,8 @@ class MyInterceptor{
 Aunotamation.processObject(MyInterceptor.class)
 ```
 If your method is not static, the event interceptor object can be registered using Aunotamation.processObject(new MyInterceptor())
+
+# @LocalInterceptor
 
 There is also another type of interceptor @LocalInterceptor which acts differently from the global one. LocalInterceptors take in a string representing the name of a Field which is an InstanceEventBroadcaster. These event broadcasters are intended to only be used to broadcast local events to local interceptors. Here's an example
 
