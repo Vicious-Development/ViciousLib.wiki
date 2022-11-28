@@ -41,6 +41,8 @@ class BroadcasterListener{
       }
 }
 ```
+There is also a reverse annotation @BroadcastTo which can be placed on the InstanceEventBroadcaster Field and takes in strings of methods that should be called when the broadcaster dispatches an event of that method's type. In the example above the field Broadcaster broadcaster would be annotated with @BroadcastTo("onSomethingChanged") onSomethingChanged will not be annotated any more.
+
 The real value of this is that you can create local interceptors for many different types of events. This lessens the amount of code required to make very simple classes which broadcast multiple types of changes to listeners. 
 
 # MainEntry and ViciousJarLoader
