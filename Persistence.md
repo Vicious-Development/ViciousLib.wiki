@@ -60,7 +60,7 @@ f softAs(Boolean) = false
 ```
 
 # @Save
-@Save is the Aunotamation Annotation provided for Persistence. When a persistent attribute is labelled with it, that attribute will be saved to and loaded from JSON files.
+@Save is the [Aunotamation](https://github.com/Vicious-MCModding/ViciousLib/wiki/Annotation-Automations#aunotamations) Annotation provided for Persistence. When a persistent attribute is labelled with it, that attribute will be saved to and loaded from JSON files.
 
 It has two parameters:
 description: Adds a comment when written to file.
