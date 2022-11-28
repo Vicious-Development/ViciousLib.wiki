@@ -13,7 +13,7 @@ The purpose of Aunotamations is simple: provide a framework whereby annotation p
 
 ## Applying Aunotamations
 
-Whenever you create an object with annotated elements that you intend to be processed you need to inform Aunotamations of your intent to process them.
+Whenever you create an object with annotated elements that you intend to be processed you need to inform Aunotamation of your intent to process them.
 To do so you need to call 
 ```java
 Aunotamation.processObject(Object o).
