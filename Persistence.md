@@ -36,3 +36,20 @@ static {
     Aunotamation.processObject(Config.class);
 }
 ```
+
+## Descriptions and Names
+You can give saved fields custom names and descriptions. If a name is not provided then the field name will be used.
+
+```java
+@Save(value = "Name", description = "The name of our application")
+public static String name = "Vicious";
+```
+## Persistence Inheritance
+If you extend a class that has savable fields, then the child class will also save the fields. This also applies to fields in the static context. If a class. If a super class has an @PersistentPath field, it will be used unless the child has an @PersistentPath field of its own.
+
+## Other Aunotamations
+@OnChanged
+Putting this on a method will call the method anytime the a saved value is loaded from file.
+
+@LoadOnly
+Putting this on a persistent class will not save the class if the file already exists. If it does not exist the file will be created and saved.
