@@ -1,5 +1,10 @@
 # Persistence With Aunotamations
 Persistence in VL is designed to be usable in any class in any context. This allows for saving data anywhere and loading it at anytime.
+## Default Supported Data Types.
+* All Primitives (byte,short,int,long,float,double,boolean)
+* Strings
+## 
+
 ## A Simple Config Object
 To get started, create your persistent object and somewhere in it put a String field annotated with @PersistentPath
 ```java
