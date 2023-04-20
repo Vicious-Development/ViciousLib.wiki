@@ -57,8 +57,8 @@ int i = val.softAs(int.class);
 ## Adding serialization support for other Object types.
 Serialization takes place in the SerializationHandler. You can register support for a class by calling .registerHandler
 Example of adding support for a 2D Vector
-```
-registerHandler(Vector2I.class,(str)->{
+```java
+SerializationHandler.registerHandler(Vector2I.class,(str)->{
    //Deserializer
    return Vector2I.fromString(str);
 }, vec->{
