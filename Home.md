@@ -14,7 +14,6 @@ repositories {
 }
 dependencies {
     compile "com.vicious:viciouslib:VERSION"
-    compile "org.json:json:20211205" //<- YOU WILL NEED TO INCLUDE A VERSION OF THIS IN YOU APPLICATION //LIBRARIES SOMEHOW (Shadowjar is a good option)
 }
 ```
 2. If you don't have a GPR Key you need to make one. To do so, go here: [https://github.com/settings/tokens](https://github.com/settings/tokens)
