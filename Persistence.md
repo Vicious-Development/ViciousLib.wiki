@@ -47,6 +47,27 @@ public static String name = "Vicious";
 ## Persistence Inheritance
 If you extend a class that has savable fields, then the child class will also save the fields. This also applies to fields in the static context. If a class. If a super class has an @PersistentPath field, it will be used unless the child has an @PersistentPath field of its own.
 
+## Saving Maps and Arrays
+Use VSONMaps and VSONArrays to store maps. Both store data in VSONValues which you can get data from by calling the .softAs(Class<?>) method.
+Example getting an int from a VSONMap.
+```java
+VSONValue val = map.get("key");
+int i = val.softAs(int.class);
+```
+## Adding serialization support for other Object types.
+Serialization takes place in the SerializationHandler. You can register support for a class by calling .registerHandler
+Example of adding support for a 2D Vector
+```
+registerHandler(Vector2I.class,(str)->{
+   //Deserializer
+   return Vector2I.fromString(str);
+}, vec->{
+   //Serializer
+   vec.toString();
+});
+```
+
+
 ## Other Aunotamations
 @OnChanged
 Putting this on a method will call the method anytime the a saved value is loaded from file.
