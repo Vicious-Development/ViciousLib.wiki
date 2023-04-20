@@ -71,11 +71,13 @@ SerializationHandler.registerHandler(Vector2I.class,(str)->{
    vec.toString();
 });
 ```
-
-
 ## Other Aunotamations
 @OnChanged
 Putting this on a method will call the method anytime the a saved value is loaded from file.
 
 @LoadOnly
 Putting this on a persistent class will not save the class if the file already exists. If it does not exist the file will be created and saved.
+## User-Friendliness
+To reduce human error, deserialization is designed to be very lenient. This is a list of all measures in place.
+* Booleans are True only if the string contains 't' (ignoring case). Anything without is false.
+* Numbers such as 1.01.12.323.23 will be converted to valid numbers depending on the data type.
