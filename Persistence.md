@@ -23,7 +23,7 @@ public Config(){
 }
 ```
 
-In the current state, when "new Config()" is called, the Config object will automatically be loaded (if the file exists) and then saved. If you need to save or load the object again you can implement IPersistent which has built in save() and load() methods.
+In the current state, when "new Config()" is called, the Config object will automatically be loaded (if the file exists) and then saved. If you need to save or load the object again you can implement [IPersistent](https://github.com/Vicious-MCModding/ViciousLib/blob/main/src/main/java/com/vicious/viciouslib/persistence/IPersistent.java) which has built in save() and load() methods.
 
 ## A Simple Config Class
 
