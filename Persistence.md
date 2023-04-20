@@ -60,7 +60,7 @@ VSONValue val = map.get("key");
 int i = val.softAs(int.class);
 ```
 ## Adding serialization support for other Object types.
-Serialization takes place in the SerializationHandler. You can register support for a class by calling .registerHandler
+Serialization takes place in the [SerializationHandler](https://github.com/Vicious-MCModding/ViciousLib/blob/main/src/main/java/com/vicious/viciouslib/persistence/vson/SerializationHandler.java). You can register support for a class by calling .registerHandler
 Example of adding support for a 2D Vector
 ```java
 SerializationHandler.registerHandler(Vector2I.class,(str)->{
