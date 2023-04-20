@@ -3,7 +3,7 @@ Persistence in VL is designed to be usable in any class in any context. This all
 ## Default Supported Data Types.
 * All Primitives (byte,short,int,long,float,double,boolean)
 * Strings
-## 
+* [Adding Support for Other Types](https://github.com/Vicious-MCModding/ViciousLib/wiki/Persistence#adding-serialization-support-for-other-object-types)
 
 ## A Simple Config Object
 To get started, create your persistent object and somewhere in it put a String field annotated with @PersistentPath
