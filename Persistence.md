@@ -6,7 +6,7 @@ Persistence in VL is designed to be usable in any class in any context. This all
 * [Adding Support for Other Types](https://github.com/Vicious-MCModding/ViciousLib/wiki/Persistence#adding-serialization-support-for-other-object-types)
 
 ## A Simple Config Object
-To get started, create your persistent object and somewhere in it put a String field annotated with @PersistentPath
+To get started, create your persistent object and somewhere in it put a String field annotated with [@PersistentPath](https://github.com/Vicious-MCModding/ViciousLib/blob/main/src/main/java/com/vicious/viciouslib/persistence/storage/aunotamations/PersistentPath.java)
 ```java
 @PersistentPath
 public String path = "mypath.cfg";
@@ -50,7 +50,7 @@ You can give saved fields custom names and descriptions. If a name is not provid
 public static String name = "Vicious";
 ```
 ## Persistence Inheritance
-If you extend a class that has savable fields, then the child class will also save the fields. This also applies to fields in the static context. If a class. If a super class has an @PersistentPath field, it will be used unless the child has an @PersistentPath field of its own.
+If you extend a class that has savable fields, then the child class will also save the fields. This also applies to fields in the static context. If a class. If a super class has an [@PersistentPath](https://github.com/Vicious-MCModding/ViciousLib/blob/main/src/main/java/com/vicious/viciouslib/persistence/storage/aunotamations/PersistentPath.java) field, it will be used unless the child has an [@PersistentPath](https://github.com/Vicious-MCModding/ViciousLib/blob/main/src/main/java/com/vicious/viciouslib/persistence/storage/aunotamations/PersistentPath.java) field of its own.
 
 ## Saving Maps and Arrays
 Use VSONMaps and VSONArrays to store maps. Both store data in VSONValues which you can get data from by calling the .softAs(Class<?>) method.
