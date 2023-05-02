@@ -101,3 +101,4 @@ Putting this on a persistent class will not save the class if the file already e
 To reduce human error, deserialization is designed to be very lenient. This is a list of all measures in place.
 * Booleans are True only if the string contains 't' (ignoring case). Anything without is false.
 * Numbers such as 1.01.12.323.23 will be converted to valid numbers depending on the data type.
+* Strings can be written with or without quotation marks, although they will always be saved with.
