@@ -54,6 +54,25 @@ public static String name = "Vicious";
 If you extend a class that has savable fields, then the child class will also save the fields. This also applies to fields in the static context. If a class. If a super class has an [@PersistentPath](https://github.com/Vicious-MCModding/ViciousLib/blob/main/src/main/java/com/vicious/viciouslib/persistence/storage/aunotamations/PersistentPath.java) field, it will be used unless the child has an [@PersistentPath](https://github.com/Vicious-MCModding/ViciousLib/blob/main/src/main/java/com/vicious/viciouslib/persistence/storage/aunotamations/PersistentPath.java) field of its own.
 
 ## Saving Maps and Arrays
+Saving maps and arrays can be done in two ways, although both have benefits and caveats.
+
+### Saving interface extenders
+Any object extending Map or Collection can be saved with one extra annotation.
+
+```java
+@Save
+@Typing(int.class)
+public List<Integer> nums = new ArrayList<>();
+
+@Save
+@Typing(String.class,int.class)
+public Map<String,Integer> numMap = new HashMap<>();
+```
+When loading the data, the handler will use the classes provided in typing to cast. If typing is not provided, casting will fail.
+This has the caveat of slowing down loading as **all** the data in the map will need to be parsed during the loading process for casting to happen.
+The benefit being that you can hard type the data saved.
+
+### Saving via built in VSONMaps and VSONArrays
 Use VSONMaps and VSONArrays to store maps. Both store data in VSONValues which you can get data from by calling the .softAs(Class<?>) method.
 Example getting an int from a VSONMap.
 ```java
