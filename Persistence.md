@@ -73,12 +73,24 @@ This has the caveat of slowing down loading as **all** the data in the map will 
 The benefit being that you can hard type the data saved.
 
 ### Saving via built in VSONMaps and VSONArrays
-Use VSONMaps and VSONArrays to store maps. Both store data in VSONValues which you can get data from by calling the .softAs(Class<?>) method.
+The persistence system has built in data structures for maps and arrays that are type-inspecific. 
+
+VSONArray is just an extension of ArrayList, however it stores VSONValues rather than objects.
+VSONMap is just an extension of a HashMap, however it maps Strings to VSONValues.
+VSONValues store objects and allow casting between types using as(Class) and softAs(Class), With as() requiring the current object stored to be castable to the class provided and softAs() requiring that the object stored either be of the class provided or string representable as the class provided.
+
 Example getting an int from a VSONMap.
 ```java
+@Save
+public VSONMap map = new VSONMap();
+
 VSONValue val = map.get("key");
 int i = val.softAs(int.class);
 ```
+
+The benefit of using VSON variants of maps and arrays is that objects will not be casted on load and instead will be casted when softAs() is called the first. This tends to reduce the load time by only parsing the value when necessary. These data structures also don't enforce typing during load, which could cause potential issues post load when a value requires typing.
+All you really lose is convenience which is why alternatives are available.
+
 ## Adding serialization support for other Object types.
 Serialization takes place in the [SerializationHandler](https://github.com/Vicious-MCModding/ViciousLib/blob/main/src/main/java/com/vicious/viciouslib/persistence/vson/SerializationHandler.java). You can register support for a class by calling [.registerHandler](https://github.com/Vicious-MCModding/ViciousLib/blob/ea79f5310392eac017e5a97129f10478c84ae388/src/main/java/com/vicious/viciouslib/persistence/vson/SerializationHandler.java#L97)
 Example of adding support for a 2D Vector
