@@ -91,6 +91,37 @@ int i = val.softAs(int.class);
 The benefit of using VSON variants of maps and arrays is that objects will not be casted on load and instead will be casted when softAs() is called the first. This tends to reduce the load time by only parsing the value when necessary. These data structures also don't enforce typing during load, which could cause potential issues post load when a value requires typing.
 All you really lose is convenience which is why alternatives are available.
 
+## Nested Persistence
+I think this feature can be best explained with an example.
+Say we have a class.
+```java
+class User{
+    @Save
+    public int name = null;
+    @Save
+    public int pass = null;
+    public User(){
+        Aunotamation.processObject(this);
+    }
+    ...
+}
+```
+As you can tell, this class is missing an @PersistentPath field, which is intentional. User can still be represented as a map of values which means that we can store a list of them in another class.
+```java
+class UserDatabase{
+    @PersistentPath
+    public static String path = "users/userdatabase.txt"
+    @Typing(User.class)
+    @Save
+    public static Set<User> users = new HashSet();
+    
+    static{
+        Aunotamamtion.processObject(this);
+    }
+}
+```
+Using such an architecture will work, with all the users being converted to maps and then stored in the users list in file.
+
 ## Adding serialization support for other Object types.
 Serialization takes place in the [SerializationHandler](https://github.com/Vicious-MCModding/ViciousLib/blob/main/src/main/java/com/vicious/viciouslib/persistence/vson/SerializationHandler.java). You can register support for a class by calling [.registerHandler](https://github.com/Vicious-MCModding/ViciousLib/blob/ea79f5310392eac017e5a97129f10478c84ae388/src/main/java/com/vicious/viciouslib/persistence/vson/SerializationHandler.java#L97)
 Example of adding support for a 2D Vector
