@@ -1,4 +1,4 @@
-# Persistence With Aunotamations
+# Persistence With Annotations
 Persistence in VL is designed to be usable in any class in any context. This allows for saving data anywhere and loading it at anytime.
 ## Default Supported Data Types.
 * All Primitives (byte,short,int,long,float,double,boolean)
@@ -134,10 +134,7 @@ SerializationHandler.registerHandler(Vector2I.class,(str)->{
    vec.toString();
 });
 ```
-## Other Aunotamations
-@OnChanged
-Putting this on a method will call the method anytime the a saved value is loaded from file.
-
+## Other Annotations
 @LoadOnly
 Putting this on a persistent class will not save the class if the file already exists. If it does not exist the file will be created and saved.
 ## User-Friendliness
