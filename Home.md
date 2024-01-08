@@ -1,4 +1,3 @@
-### ViciousLib is a java library featuring an implementation of a MySQL Database handler, a rabbitMQ queue,  a generified command system, and a versionless adaptable file system.
 # Using as a Gradle Dependency
 1. Put this in your build script
 ```gradle
