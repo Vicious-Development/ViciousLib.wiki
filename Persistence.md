@@ -3,7 +3,7 @@ Persistence in VL is designed to be usable in any class in any context. This all
 ## Default Supported Data Types.
 * All Primitives (byte,short,int,long,float,double,boolean)
 * Arrays
-* Strings
+* Strings, UUIDS
 * [Any objects extending Map and Collection storing supported data types.](https://github.com/Vicious-MCModding/ViciousLib/wiki/Persistence#saving-maps-and-arrays)
 * [Adding Support for Other Types](https://github.com/Vicious-MCModding/ViciousLib/wiki/Persistence#adding-serialization-support-for-other-object-types)
 
